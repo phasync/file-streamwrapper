@@ -1,5 +1,17 @@
 # phasync/file-streamwrapper
 
+> **Status: not usable with any released phasync.** This package hooks in through
+> `phasync::onEnter()` and `phasync::onExit()`, which existed only in phasync's 1.x pre-releases
+> and were removed before phasync 2.0. Its only tags are pre-releases (0.0.1-rc1, 1.0.0-rc1) and
+> it requires `phasync/phasync: dev-main`, so `composer require phasync/file-streamwrapper` fails
+> under the default `minimum-stability: stable` ("Could not find a version ... matching your
+> minimum-stability"), and would not work if it installed.
+>
+> For file I/O that does not block other coroutines, load the phasync extension
+> ([ext-phasync](https://github.com/phasync/ext-phasync)): inside a coroutine, `fopen()`'d files,
+> `file_get_contents()`, `file_put_contents()` and the other file functions wait cooperatively,
+> with no package and no code changes.
+
 `phasync/file-streamwrapper` is a PHP package that makes all disk IO operations asynchronous transparently, when used within a phasync coroutine. This package allows you to perform file operations like reading and writing files asynchronously, improving the efficiency of your I/O-bound tasks.
 
 ## Installation
